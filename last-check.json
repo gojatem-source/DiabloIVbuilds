@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-03T21:38:32Z",
+  "counts": {
+    "Mobalytics": 0,
+    "D4Builds": 64,
+    "Maxroll": 0
+  },
+  "statuses": {
+    "Mobalytics": "fetch failed twice: HTTP Error 403: Forbidden",
+    "D4Builds": "ok",
+    "Maxroll": "ok"
+  },
+  "gate": "failed",
+  "problems": [
+    "Mobalytics: fetch failed twice: HTTP Error 403: Forbidden",
+    "Mobalytics: 0 verified links (gate not met)",
+    "Maxroll: 0 verified links (gate not met)"
+  ]
+}

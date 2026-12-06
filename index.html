@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diablo 4 Builds Board — Season 16</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f0d12;color:#f2ede6;line-height:1.5}
+header{padding:28px 20px 8px;max-width:1060px;margin:0 auto}
+h1{margin:0 0 6px;font-size:30px}
+.sub{color:#c9bfae}
+main{max-width:1060px;margin:0 auto;padding:12px 20px 48px}
+.coverage{border:1px solid #b3541e;background:#221510;border-radius:10px;padding:14px 16px;margin:16px 0}
+.coverage h2{margin:0 0 6px;font-size:17px}
+.coverage p{margin:4px 0}
+.counts{display:flex;gap:16px;flex-wrap:wrap;font-weight:600}
+.missing{color:#ffb59a}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.controls input,.controls select{padding:9px 10px;border-radius:8px;border:1px solid #555;background:#1c1820;color:#fff;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{border:1px solid #3a3340;border-radius:12px;padding:16px;background:#181419}
+.card h3{margin:0 0 4px;font-size:19px}
+.meta{color:#c9bfae;font-size:14px;margin:0 0 8px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin:0 4px 4px 0;background:#333}
+.badge.S{background:#7a2e0e}.badge.A{background:#5b4a12}.badge.Meta{background:#1f4d5c}
+.skills{font-size:14px;color:#d8cfc2}
+.links{margin-top:10px}
+.links a{color:#ffb27a}
+.evidence{font-size:13px;color:#a99e8f}
+section{margin-top:30px}
+h2{font-size:21px}
+footer{color:#a99e8f;font-size:13px;margin-top:36px}
+a{color:#ffb27a}
+</style>
+</head>
+<body>
+<header>
+<h1>Diablo 4 Builds Board</h1>
+<p class="sub">Season 16 — Lord of Hatred. Public, read-only board. Data comes from the sources below — each build links to its own guide on the source's site. Nothing here is copied from a private app.</p>
+</header>
+<main>
+<div class="coverage" id="coverage"><h2>Verified coverage</h2><p>Loading coverage…</p></div>
+
+<div class="controls">
+<input id="search" type="search" placeholder="Search builds, classes, skills…" aria-label="Search builds">
+<select id="classFilter" aria-label="Filter by class"><option value="">All classes</option></select>
+<select id="tierFilter" aria-label="Filter by tier"><option value="">All tiers</option><option>S</option><option>A</option><option>Meta</option></select>
+<select id="sourceFilter" aria-label="Filter by source"><option value="">All sources</option><option>Mobalytics</option><option>D4Builds</option><option>Maxroll</option></select>
+</div>
+<p id="count"></p>
+<div class="grid" id="grid"></div>
+
+<section>
+<h2>How to read the tiers</h2>
+<p><strong>S / A</strong> are Mobalytics' tier letters on its Season 16 tier list: builds at the top of a tier outperform those below it, judged on power, speed, toughness and how demanding a build is to gear or play, across Torment 12 activities. <strong>Meta</strong> is D4Builds' own homepage category: D4Builds lists "Meta Builds" without S/A/B letters, so those builds are shown as Meta, not assigned a letter. A build listed by two sources keeps both attributions and both links.</p>
+<p>Modes named on the Mobalytics tier list: <strong>Endgame</strong>, <strong>Leveling</strong> and <strong>Pushing</strong> (raw power / Tower). This board shows endgame builds only.</p>
+</section>
+
+<section>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Tier list</strong> — a ranking of builds, strongest first within each tier.</li>
+<li><strong>Endgame</strong> — play after reaching level 70, including Torment difficulties, The Pit and The Tower.</li>
+<li><strong>Pushing</strong> — trying to clear the highest Pit / Tower levels; raw power matters most.</li>
+<li><strong>Speedfarming</strong> — clearing content as fast as possible for loot and experience.</li>
+<li><strong>Torment 12</strong> — the highest Torment difficulty named on the Mobalytics tier list.</li>
+<li><strong>Meta build</strong> — a build listed as a current top build by a source. On D4Builds this is the "Meta Builds" list.</li>
+<li><strong>Guide link</strong> — every card links to that build's own guide on the source's site, never only to a generic tier-list page.</li>
+</ul>
+</section>
+
+<section>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://d4builds.gg/">D4Builds</a> — Meta Builds, in collaboration with Rob2628 and Skulm.</li>
+<li><a href="https://maxroll.gg/d4/tierlists">Maxroll tier lists</a> — no verified records in the last check; see the coverage panel above.</li>
+<li><a href="https://mobalytics.gg/diablo-4/tier-list">Mobalytics tier list</a> — Season 16, updated for Season 16 on 29 November 2026, with a 1 December 2026 changelog.</li>
+</ul>
+<p>Diablo 4 is a game by Blizzard Entertainment. This board is an unofficial fan summary with links to the sources; it is not affiliated with or endorsed by Blizzard, D4Builds, Maxroll or Mobalytics.</p>
+</section>
+<footer id="footer"></footer>
+</main>
+<script>
+async function load(){
+  const res = await fetch('builds.json');
+  const data = await res.json();
+  const cov = data.coverage;
+  const counts = cov.pre_merge_counts;
+  document.getElementById('coverage').innerHTML =
+    '<h2>Verified coverage</h2>' +
+    '<div class="counts"><span>Mobalytics: ' + counts.Mobalytics + ' verified</span><span>D4Builds: ' + counts.D4Builds + ' verified</span><span>Maxroll: ' + counts.Maxroll + ' verified</span></div>' +
+    '<p><strong>Last verified:</strong> ' + cov.last_verified + ' (checked ' + cov.checked_at + '). ' + data.display_builds + ' display cards from ' + (counts.Mobalytics + counts.D4Builds + counts.Maxroll) + ' verified records before merging.</p>' +
+    '<p class="missing"><strong>Missing source: Maxroll — 0 verified records.</strong> ' + cov.missing[0].tried + '</p>' +
+    '<p>' + data.claim + '</p>';
+  document.getElementById('footer').textContent = 'Last verified: ' + cov.last_verified + '. ' + cov.notes;
+  const classes = [...new Set(data.builds.map(b => b.class))].sort();
+  const cf = document.getElementById('classFilter');
+  classes.forEach(c => { const o = document.createElement('option'); o.textContent = c; cf.appendChild(o); });
+  const grid = document.getElementById('grid');
+  function render(){
+    const q = document.getElementById('search').value.toLowerCase();
+    const cls = cf.value, tier = document.getElementById('tierFilter').value, src = document.getElementById('sourceFilter').value;
+    const shown = data.builds.filter(b => {
+      const text = (b.name + ' ' + b.class + ' ' + b.skills.join(' ') + ' ' + b.description).toLowerCase();
+      return (!q || text.includes(q)) && (!cls || b.class === cls) &&
+        (!tier || b.sources.some(s => s.tier === tier)) &&
+        (!src || b.sources.some(s => s.source === src));
+    });
+    document.getElementById('count').textContent = shown.length + ' of ' + data.builds.length + ' builds shown.';
+    grid.innerHTML = '';
+    shown.forEach(b => {
+      const card = document.createElement('article'); card.className = 'card';
+      const badges = b.sources.map(s => '<span class="badge ' + s.tier + '">' + s.source + ' · ' + s.tier + '</span>').join('');
+      const links = b.sources.map(s => '<a href="' + s.url + '">Full guide on ' + s.source + '</a>').join(' · ');
+      const ev = b.sources.map(s => s.source + ': ' + s.evidence).join(' ');
+      card.innerHTML = '<h3></h3><p class="meta"></p><div>' + badges + '</div><p></p>' +
+        (b.skills.length ? '<p class="skills"><strong>Skills:</strong> <span></span></p>' : '') +
+        '<p class="links">' + links + '</p><p class="evidence"></p>';
+      card.querySelector('h3').textContent = b.name;
+      card.querySelector('.meta').textContent = b.class;
+      card.querySelectorAll('p')[0].textContent = b.description;
+      if (b.skills.length) card.querySelector('.skills span').textContent = b.skills.join(', ');
+      card.querySelector('.evidence').textContent = 'Evidence: ' + ev;
+      grid.appendChild(card);
+    });
+    if (!shown.length) grid.innerHTML = '<p>No builds match those filters.</p>';
+  }
+  ['search','classFilter','tierFilter','sourceFilter'].forEach(id => document.getElementById(id).addEventListener('input', render));
+  render();
+}
+load();
+</script>
+</body>
+</html>
