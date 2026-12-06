@@ -24,7 +24,7 @@ main{max-width:1060px;margin:0 auto;padding:12px 20px 48px}
 .card h3{margin:0 0 4px;font-size:19px}
 .meta{color:#c9bfae;font-size:14px;margin:0 0 8px}
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin:0 4px 4px 0;background:#333}
-.badge.S{background:#7a2e0e}.badge.A{background:#5b4a12}.badge.Meta{background:#1f4d5c}
+.badge.S{background:#7a2e0e}.badge.A{background:#5b4a12}.badge.B{background:#2c4a6b}.badge.C{background:#4a4a4a}
 .skills{font-size:14px;color:#d8cfc2}
 .links{margin-top:10px}
 .links a{color:#ffb27a}
@@ -46,15 +46,15 @@ a{color:#ffb27a}
 <div class="controls">
 <input id="search" type="search" placeholder="Search builds, classes, skills…" aria-label="Search builds">
 <select id="classFilter" aria-label="Filter by class"><option value="">All classes</option></select>
-<select id="tierFilter" aria-label="Filter by tier"><option value="">All tiers</option><option>S</option><option>A</option><option>Meta</option></select>
-<select id="sourceFilter" aria-label="Filter by source"><option value="">All sources</option><option>Mobalytics</option><option>D4Builds</option><option>Maxroll</option></select>
+<select id="tierFilter" aria-label="Filter by tier"><option value="">All tiers</option><option>S</option><option>A</option><option>B</option><option>C</option></select>
+<select id="sourceFilter" aria-label="Filter by source"><option value="">All sources</option><option>Mobalytics</option><option>D4Builds</option><option>InfinityBuilds</option><option>Maxroll</option></select>
 </div>
 <p id="count"></p>
 <div class="grid" id="grid"></div>
 
 <section>
 <h2>How to read the tiers</h2>
-<p><strong>S / A</strong> are Mobalytics' tier letters on its Season 16 tier list: builds at the top of a tier outperform those below it, judged on power, speed, toughness and how demanding a build is to gear or play, across Torment 12 activities. <strong>Meta</strong> is D4Builds' own homepage category: D4Builds lists "Meta Builds" without S/A/B letters, so those builds are shown as Meta, not assigned a letter. A build listed by two sources keeps both attributions and both links.</p>
+<p><strong>S / A / B / C</strong> are each source's own Season 16 tier letters: Mobalytics' tier-list headings, Rob2628's tier list for D4Builds, and InfinityBuilds' listings. Builds at the top of a tier outperform those below it, judged on power, speed, toughness and how demanding a build is to gear or play, across Torment 12 activities. D4Builds' homepage groups the same builds under its "Meta Builds" category without letters; the letters shown for D4Builds builds come from Rob2628's tier list. A build listed by two or more sources keeps every attribution and every link.</p>
 <p>Modes named on the Mobalytics tier list: <strong>Endgame</strong>, <strong>Leveling</strong> and <strong>Pushing</strong> (raw power / Tower). This board shows endgame builds only.</p>
 </section>
 
@@ -74,11 +74,12 @@ a{color:#ffb27a}
 <section>
 <h2>Sources</h2>
 <ul>
-<li><a href="https://d4builds.gg/">D4Builds</a> — Meta Builds, in collaboration with Rob2628 and Skulm.</li>
+<li><a href="https://d4builds.gg/">D4Builds</a> — Meta Builds, in collaboration with Rob2628 and Skulm; tier letters from Rob2628's Season 16 tier list.</li>
+<li><a href="https://infinitybuilds.gg/en">InfinityBuilds</a> — Season 16 builds page, with per-build guide pages.</li>
 <li><a href="https://maxroll.gg/d4/tierlists">Maxroll tier lists</a> — no verified records in the last check; see the coverage panel above.</li>
-<li><a href="https://mobalytics.gg/diablo-4/tier-list">Mobalytics tier list</a> — Season 16, updated for Season 16 on 29 November 2026, with a 1 December 2026 changelog.</li>
+<li><a href="https://mobalytics.gg/diablo-4/tier-list">Mobalytics tier list</a> — Season 16, updated for Season 16 on 29 November 2026, with changelogs on 1 December 2026 (Trample higher in S, Divine Lance S to A) and 5 December 2026 (Dance of Knives lower in S).</li>
 </ul>
-<p>Diablo 4 is a game by Blizzard Entertainment. This board is an unofficial fan summary with links to the sources; it is not affiliated with or endorsed by Blizzard, D4Builds, Maxroll or Mobalytics.</p>
+<p>Diablo 4 is a game by Blizzard Entertainment. This board is an unofficial fan summary with links to the sources; it is not affiliated with or endorsed by Blizzard, D4Builds, Maxroll, Mobalytics or InfinityBuilds.</p>
 </section>
 <footer id="footer"></footer>
 </main>
@@ -88,12 +89,16 @@ async function load(){
   const data = await res.json();
   const cov = data.coverage;
   const counts = cov.pre_merge_counts;
-  document.getElementById('coverage').innerHTML =
-    '<h2>Verified coverage</h2>' +
-    '<div class="counts"><span>Mobalytics: ' + counts.Mobalytics + ' verified</span><span>D4Builds: ' + counts.D4Builds + ' verified</span><span>Maxroll: ' + counts.Maxroll + ' verified</span></div>' +
-    '<p><strong>Last verified:</strong> ' + cov.last_verified + ' (checked ' + cov.checked_at + '). ' + data.display_builds + ' display cards from ' + (counts.Mobalytics + counts.D4Builds + counts.Maxroll) + ' verified records before merging.</p>' +
-    '<p class="missing"><strong>Missing source: Maxroll — 0 verified records.</strong> ' + cov.missing[0].tried + '</p>' +
-    '<p>' + data.claim + '</p>';
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const countSpans = cov.sources.map(s => '<span>' + s.name + ': ' + s.verified_records + ' verified</span>').join('');
+  let html = '<h2>Verified coverage</h2>' +
+    '<div class="counts">' + countSpans + '</div>' +
+    '<p><strong>Last verified:</strong> ' + cov.last_verified + ' (checked ' + cov.checked_at + '). ' + data.display_builds + ' display cards from ' + total + ' verified records before merging.</p>';
+  if (cov.missing && cov.missing.length) {
+    html += cov.missing.map(m => '<p class="missing"><strong>Missing source: ' + m.source + ' — 0 verified records.</strong> ' + m.tried + '</p>').join('');
+  }
+  html += '<p>' + data.claim + '</p>';
+  document.getElementById('coverage').innerHTML = html;
   document.getElementById('footer').textContent = 'Last verified: ' + cov.last_verified + '. ' + cov.notes;
   const classes = [...new Set(data.builds.map(b => b.class))].sort();
   const cf = document.getElementById('classFilter');
