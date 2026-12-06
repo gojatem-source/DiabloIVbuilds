@@ -1,0 +1,32 @@
+name: Daily builds coverage re-check
+
+on:
+  schedule:
+    # 07:09 America/Sao_Paulo (UTC-3) = 10:09 UTC
+    - cron: "9 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Re-check the three sources and apply the coverage gate
+        run: python3 scripts/refresh.py || echo "Gate failed — builds.json left untouched; see last-check.json."
+      - name: Commit the check record, and builds.json only if the gate passed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add last-check.json builds.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Daily coverage re-check (see last-check.json for gate result)"
+            git push
+          fi
