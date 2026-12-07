@@ -1,1 +1,19 @@
-{"checked_at":"2026-12-06T22:18:02Z","counts":{"D4Builds":8,"InfinityBuilds":9,"Maxroll":0,"Mobalytics":10},"gate":"failed","problems":["Maxroll: 0 verified records (gate requires at least 3 per source)","Maxroll-only snapshot builds not shown on the board: Firewall, Shield Charge, Stinger, Death Blow"],"statuses":{"D4Builds":"ok: homepage Meta Builds list fetched 2026-12-06; 8 builds with own guide URLs on d4builds.gg","InfinityBuilds":"ok: Season 16 builds page fetched 2026-12-06; 9 builds with own guide URLs on infinitybuilds.gg","Maxroll":"failed: direct fetch returned only a stale crawl dated 2025-11-18 with no build names; fresh-copy retry failed; build-guides hub returned the same stale crawl with no guide links; four targeted searches returned no maxroll.gg guide URL","Mobalytics":"ok: Season 16 tier list fetched 2026-12-06; 10 builds with own guide URLs on mobalytics.gg (3 guide pages opened and verified)"}}
+{
+  "checked_at": "2026-12-07T23:44:36Z",
+  "counts": {
+    "Mobalytics": 0,
+    "D4Builds": 64,
+    "Maxroll": 0
+  },
+  "statuses": {
+    "Mobalytics": "fetch failed twice: HTTP Error 403: Forbidden",
+    "D4Builds": "ok",
+    "Maxroll": "ok"
+  },
+  "gate": "failed",
+  "problems": [
+    "Mobalytics: fetch failed twice: HTTP Error 403: Forbidden",
+    "Mobalytics: 0 verified links (gate not met)",
+    "Maxroll: 0 verified links (gate not met)"
+  ]
+}
